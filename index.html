@@ -1,356 +1,484 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="he" dir="rtl">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>VaiMOS Automation Services</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>יונתן ארי — שירותי חשמל | האתר בבנייה</title>
+    <meta
+      name="description"
+      content="יונתן ארי, חשמלאי מוסמך (מ.ר. 1032449) — שירותי חשמל לבתים פרטיים, עסקים ותעשייה קלה. לפניות: 055-972-4483."
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="he_IL" />
+    <meta property="og:title" content="יונתן ארי — שירותי חשמל" />
+    <meta
+      property="og:description"
+      content="חשמלאי מוסמך · מ.ר. 1032449 — לבתים פרטיים, עסקים ותעשייה קלה."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23000'/%3E%3Cg fill='%23fdce03'%3E%3Crect x='6' y='29' width='22' height='6' rx='3'/%3E%3Crect x='26' y='19' width='19' height='26' rx='5'/%3E%3Crect x='45' y='23' width='13' height='6' rx='3'/%3E%3Crect x='45' y='35' width='13' height='6' rx='3'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap"
+    />
+
     <style>
       :root {
-        --primary-color: #25d366;
-        --secondary-color: #128c7e;
-        --dark-color: #075e54;
-        --light-color: #dcf8c6;
+        --ink: #000000;
+        --paper: #ffffff;
+        --neon: #efff00; /* accent used across the page */
+        --brand-gold: #fdce03; /* the real brand yellow — currently only the header rule */
+        --muted: #b9b9b9;
+        --font: "Heebo", "Arial Hebrew", system-ui, -apple-system, sans-serif;
+        /* Sizes below are vw-based so the layout keeps the proportions of the mockup
+     as the window changes, with a min and max so it stays sane at the extremes.
+     NOTE: in CSS math the + and - operators REQUIRE spaces around them.
+     "1.3rem+2.9vw" is invalid and the whole declaration is silently dropped. */
+        --gut: clamp(1.1rem, 8.2vw, 6rem);
+        --maxw: 1180px;
+        color-scheme: dark;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--font);
+        font-size: 16px;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap {
+        width: min(100% - (var(--gut) * 2), var(--maxw));
+        margin-inline: auto;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--brand-gold);
+        outline-offset: 3px;
       }
 
-      body {
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        line-height: 1.6;
+      /* ---------------- top bar ---------------- */
+      .topbar {
+        background: var(--paper);
+        color: #101010;
+        border-bottom: 4px solid var(--brand-gold);
+      }
+      .topbar .wrap {
+        display: flex;
+        justify-content: flex-start;
+        padding-block: 0.35rem;
+      }
+      .topbar .name {
+        font-weight: 800;
+        font-size: 1rem;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+      }
+      .topbar .role {
+        display: block;
+        font-weight: 500;
+        font-size: 0.75rem;
+        color: #44474b;
+        letter-spacing: 0.01em;
+      }
+
+      /* ---------------- hero panel ---------------- */
+      .hero {
+        padding-block: clamp(0.1rem, 4vw, 1.9rem); /* 1.6, 3.4 */
+      }
+      .panel {
+        border: 2px solid var(--paper);
+        padding: clamp(1.5rem, 4.84vw, 4rem); /* */
+      }
+      /* text column is the wider one so "לבתים פרטיים, עסקים ותעשייה קלה" stays on one line,
+   exactly as in the mockup. In RTL the first column is the right-hand one. */
+      .hero__grid {
+        display: grid;
+        grid-template-columns: 1.06fr 0.94fr;
+        gap: clamp(1rem, 1.6vw, 1.6rem);
+        align-items: center;
+      }
+      .hero__name {
+        font-size: clamp(1.9rem, 4.93vw, 4.2rem);
+        font-weight: 300;
+        line-height: 1.12;
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+      .hero__service {
+        font-size: clamp(1.75rem, 4.34vw, 3.7rem);
+        font-weight: 800;
+        line-height: 1.14;
+        color: var(--brand-gold);
+        margin: 0.5em 0 0.1em;
+        letter-spacing: -0.02em;
+      }
+      /* This line must stay unbroken, as in the mockup. Sizing it off the viewport is
+   unreliable, because the column width also depends on the gutter and padding
+   caps. cqi ties it to the column itself, so it can never outgrow it.
+   The vw value above is the fallback for browsers without container queries. */
+      .hero__text {
+        container-type: inline-size;
+      }
+      .hero__sub {
+        font-size: clamp(0.95rem, 2.4vw, 2rem);
+        font-weight: 400;
+        line-height: 1.3;
+        margin: 0;
+        color: var(--paper);
+      }
+      @supports (container-type: inline-size) {
+        .hero__sub {
+          font-size: clamp(0.95rem, 6.4cqi, 2.2rem);
+        }
+      }
+      .hero__art {
+        color: var(--paper);
+      }
+      .hero__art svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        margin-top: clamp(1.4rem, 3.4vw, 2.6rem);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: var(--brand-gold);
+        color: #0a0a0a;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: clamp(0.86rem, 1.1vw, 1rem);
+        padding: 0.34rem 1.05rem;
+        border-radius: 999px;
+        border: 2px solid var(--brand-gold);
+        transition:
+          transform 0.12s ease,
+          background-color 0.12s ease;
+      }
+      .btn:hover {
+        background: #fff;
+        border-color: #fff;
+        transform: translateY(-1px);
+      }
+      .btn svg {
+        width: 1.05em;
+        height: 1.05em;
+        flex: none;
+      }
+      .btn .tel {
+        unicode-bidi: isolate;
+        white-space: nowrap;
+      }
+
+      /* ---------------- building notice ---------------- */
+      .notice {
+        padding-block: clamp(0.1rem, 2vw, 2rem); /* 3, 9, 7 */
+        text-align: center;
+      }
+      .notice h1 {
+        font-size: clamp(2.4rem, 6.98vw, 5.8rem);
+        font-weight: 300;
+        line-height: 1.08;
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+      .notice p {
+        margin: clamp(1rem, 2.5vw, 1.8rem) auto 0;
+        max-width: 36ch;
+        font-size: clamp(1rem, 1.35vw, 1.2rem);
+        color: var(--muted);
+      }
+
+      /* ---------------- contact ---------------- */
+      .contact {
+        padding-bottom: clamp(0.1rem, 3vw, 2.5rem); /* 2.5, 8, 5 */
+      }
+      .contact .panel {
+        max-width: 880px;
+        margin-inline: auto;
+        padding: clamp(1.4rem, 3.4vw, 2.6rem);
+      }
+      .contact__grid {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: clamp(1.4rem, 4vw, 3rem);
+      }
+      .contact h2 {
+        font-size: 1.25rem;
+        font-weight: 800;
+        margin: 0 0 0.9rem;
+      }
+      .contact ul {
+        list-style: none;
         margin: 0;
         padding: 0;
-      }
-
-      header {
-        background: var(--primary-color);
-        color: white;
-        text-align: center;
-        padding: 2rem;
-      }
-
-      nav {
-        background: var(--secondary-color);
-        padding: 1rem;
-      }
-
-      nav a {
-        color: white;
-        text-decoration: none;
-        margin: 0 1rem;
-      }
-
-      .container {
-        max-width: 1100px;
-        margin: auto;
-        padding: 0 2rem;
-      }
-
-      .services {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 2rem;
-        padding: 2rem 0;
+        gap: 0.6rem;
       }
-
-      .service-card {
-        border: 1px solid #ddd;
-        padding: 1rem;
-        border-radius: 8px;
-        text-align: center;
-      }
-
-      .cta-button {
-        background: var(--primary-color);
-        color: white;
-        padding: 1rem 2rem;
-        border: none;
-        border-radius: 5px;
+      .contact a {
         text-decoration: none;
-        display: inline-block;
-        margin: 1rem 0;
+        text-underline-offset: 0.25em;
+        font-weight: 400;
+        font-size: 1.05rem;
+      }
+      .contact a:hover {
+        color: var(--brand-gold);
+      }
+      .contact .tel {
+        unicode-bidi: isolate;
+        white-space: nowrap;
+      }
+      .contact__area {
+        color: var(--muted);
+        font-size: 0.98rem;
+        line-height: 1.65;
+        align-self: center;
       }
 
-      footer {
-        background: var(--dark-color);
-        color: white;
+      /* ---------------- footer line ---------------- */
+      .foot {
+        padding-bottom: 1rem;
         text-align: center;
-        padding: 1rem;
-        position: relative;
-        bottom: 0;
-        width: 100%;
+        color: #6d6d6d;
+        font-size: 0.82rem;
+      }
+      .foot span {
+        unicode-bidi: isolate;
       }
 
-      .contact-form {
-        max-width: 500px;
-        margin: 2rem auto;
-      }
-
-      .form-group {
-        margin-bottom: 1rem;
-      }
-
-      .form-group label {
-        display: block;
-        margin-bottom: 0.5rem;
-        font-weight: bold;
-      }
-
-      .form-group input,
-      .form-group textarea {
-        width: 100%;
-        padding: 0.5rem;
-        border: 1px solid #ddd;
-        border-radius: 4px;
-        font-size: 1rem;
-      }
-
-      .form-group textarea {
-        resize: vertical;
-      }
-
-      .error-message {
-        color: #dc3545;
-        margin: 0.5rem 0;
-        font-size: 0.875rem;
-        text-align: right;
-      }
-
-      .cta-button {
-        width: 100%;
-        margin-top: 1rem;
-      }
-
-      /* Add red asterisk to required fields */
-      .form-group label[for="fullName"]::after {
-        content: " *";
-        color: #dc3545;
-      }
-
-      /* Thank you message styles */
-      .thank-you-message {
-        text-align: center;
-        padding: 2rem;
-        max-width: 500px;
-        margin: 2rem auto;
-      }
-
-      .checkmark-container {
-        margin: 2rem auto;
-        width: 80px;
-        height: 80px;
-        background: #25D366;
-        border-radius: 50%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        animation: scaleIn 0.5s ease-in-out;
-      }
-
-      .checkmark {
-        color: white;
-        font-size: 40px;
-        animation: fadeIn 0.5s ease-in-out;
-      }
-
-      @keyframes scaleIn {
-        0% {
-          transform: scale(0);
+      /* ---------------- narrow screens ---------------- */
+      @media (max-width: 860px) {
+        .hero__grid {
+          grid-template-columns: 1fr;
+          gap: 1.75rem;
         }
-        100% {
-          transform: scale(1);
+        .hero__art {
+          order: -1;
+          max-width: 420px;
+          margin-inline: auto;
+          width: 100%;
+        }
+        .hero__text {
+          text-align: center;
+        }
+        .btns {
+          justify-content: center;
+        }
+        .contact__grid {
+          grid-template-columns: 1fr;
+          gap: 1.6rem;
+        }
+        .contact__area {
+          text-align: start;
+        }
+        /* the mockup's pills are ~32px tall; too small to tap reliably on a phone,
+     where most of these visits will come from, so they grow here */
+        .btn {
+          font-size: 1rem;
+          padding: 0.8rem 1.4rem;
+        }
+        .btns {
+          gap: 0.6rem;
+        }
+        .btns .btn {
+          flex: 1 1 100%;
+          justify-content: center;
         }
       }
-
-      @keyframes fadeIn {
-        0% {
-          opacity: 0;
+      @media (max-width: 400px) {
+        .btn {
+          font-size: 0.92rem;
+          padding: 0.75rem 1rem;
         }
-        100% {
-          opacity: 1;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
         }
       }
     </style>
   </head>
 
   <body>
-    <header>
-      <h1>VaiMOS</h1>
-      <h2>פתרונות אוטומציה חכמים לעסקים</h2>
+    <header class="topbar">
+      <div class="wrap">
+        <div class="name">
+          יונתן ארי
+          <span class="role">חשמלאי מוסמך · מ.ר. 1032449</span>
+        </div>
+      </div>
     </header>
 
-    <nav>
-      <div class="container">
-        <a href="#services">שירותים</a>
-        <a href="#about">אודות</a>
-        <a href="#contact">צור קשר</a>
-      </div>
-    </nav>
+    <section class="hero">
+      <div class="wrap">
+        <div class="panel">
+          <div class="hero__grid">
+            <div class="hero__text">
+              <p class="hero__name">יונתן ארי</p>
+              <p class="hero__service">שירותי חשמל</p>
+              <p class="hero__sub">לבתים פרטיים, עסקים ותעשייה קלה</p>
 
-    <main class="container">
-      <section id="services" class="services">
-        <div class="service-card">
-          <h3>ניהול תורים אוטומטי</h3>
-          <p>מערכת חכמה לניהול תורים דרך WhatsApp</p>
-          <p>קביעת תורים, תזכורות ועדכונים אוטומטיים</p>
-        </div>
-        <div class="service-card">
-          <h3>מענה אוטומטי</h3>
-          <p>מענה מיידי לשאלות נפוצות</p>
-          <p>זמינות 24/7 ללקוחות שלך</p>
-        </div>
-        <div class="service-card">
-          <h3>ניהול לקוחות</h3>
-          <p>מעקב אחר היסטוריית לקוחות</p>
-          <p>ניהול מאגר לקוחות חכם</p>
-        </div>
-      </section>
+              <div class="btns">
+                <a
+                  class="btn"
+                  href="https://wa.me/972559724483?text=%D7%94%D7%99%D7%99%20%D7%99%D7%95%D7%A0%D7%AA%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8"
+                  rel="noopener"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2zm5.8 14.2c-.2.7-1.2 1.3-1.9 1.4-.5.1-1.2.2-3.5-.7-2.9-1.2-4.8-4.2-5-4.4-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.3.3c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.2 2.1 1.3.2.1.4.1.6-.1l.8-1c.2-.2.3-.2.6-.1l2 .9c.2.1.4.2.4.3.1.2.1.8-.1 1.4z"
+                    />
+                  </svg>
+                  שליחת הודעה בוואטסאפ
+                </a>
+                <a class="btn" href="tel:+972559724483">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 1.9.6 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.1a2 2 0 012.1-.5c.9.3 1.8.5 2.8.6a2 2 0 011.7 2z"
+                    />
+                  </svg>
+                  <span class="tel">055-972-4483</span>
+                </a>
+              </div>
+            </div>
 
-      <section id="about">
-        <h2>אודות</h2>
-        <p>
-          אנחנו מספקים פתרונות אוטומציה מתקדמים המאפשרים לעסקים קטנים ובינוניים
-          לנהל את התקשורת עם הלקוחות שלהם ביעילות דרך WhatsApp.
-        </p>
-      </section>
-
-      <section id="contact">
-        <h2>צור קשר</h2>
-        <p>נשמח לעזור לך להתאים את הפתרון המושלם לעסק שלך</p>
-
-        <form id="contactForm"
-          action="https://formspree.io/f/xldnleen"
-          method="POST"
-          class="contact-form"
-        >
-          <div class="form-group">
-            <label for="fullName">שם מלא</label>
-            <input
-              type="text"
-              id="fullName"
-              name="fullName"
-              required
-              oninput="hideError('fullNameError')"
-            />
-            <div id="fullNameError" class="error-message" style="display: none">
-              נא להזין שם מלא
+            <div class="hero__art" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="-14 35 652 396"
+                fill="currentColor"
+                role="img"
+                aria-label=""
+              >
+                <path
+                  d="M570.34,307.06h16.08c1.73,0,3.13-1.45,3.13-3.24s-1.4-3.24-3.13-3.24h-16.08c-1.73,0-3.13,1.45-3.13,3.24s1.4,3.24,3.13,3.24Z"
+                />
+                <path
+                  d="M586.42,320.03h-16.08c-1.73,0-3.13,1.45-3.13,3.24s1.4,3.24,3.13,3.24h16.08c1.73,0,3.13-1.45,3.13-3.24s-1.4-3.24-3.13-3.24Z"
+                />
+                <path
+                  d="M525.71,307.06v1.82h-142.14v1.08l-43.92,54.26h-189.26l-4.56,11.68h200.13v-1.3l43.74-54.03h136.04c.27,6.92,5.86,12.46,12.74,12.46h25.53v-38.92h-25.53c-7.05,0-12.77,5.81-12.77,12.97ZM557.63,298.62h3.19v29.84h-3.19v-29.84Z"
+                />
+                <path
+                  d="M517.33,383.86h-16.08c-1.73,0-3.13,1.45-3.13,3.24s1.4,3.24,3.13,3.24h16.08c1.73,0,3.13-1.45,3.13-3.24s-1.4-3.24-3.13-3.24Z"
+                />
+                <path
+                  d="M517.33,403.32h-16.08c-1.73,0-3.13,1.45-3.13,3.24s1.4,3.24,3.13,3.24h16.08c1.73,0,3.13-1.45,3.13-3.24s-1.4-3.24-3.13-3.24Z"
+                />
+                <path
+                  d="M456.62,390.35v.65H139.91l-4.56,11.68h321.27v.65c0,7.17,5.72,12.97,12.77,12.97h25.53v-38.92h-25.53c-7.05,0-12.77,5.81-12.77,12.97ZM488.54,381.92h3.19v29.84h-3.19v-29.84Z"
+                />
+                <polygon
+                  points="305.7 258.82 315.04 258.82 324.02 258.82 293.65 231.45 293.65 198.34 278.63 198.34 278.63 217.92 225.6 170.14 225 169.42 224.91 169.51 224.81 169.42 224.21 170.14 131.25 253.9 131.43 254.1 131.43 318.4 155.61 318.99 155.78 254.28 149.14 254.28 150.54 253.02 224.91 186.02 297.06 251.03 288 251.03 288 251.27 287.64 251.27 287.64 308.1 287.64 320.55 299.66 320.55 356.04 320.55 365.94 308.32 365.94 308.1 299.66 308.1 299.66 258.82 305.7 258.82"
+                />
+                <rect x="202.4" y="241.54" width="18.78" height="19.46" />
+                <rect x="230.19" y="241.54" width="18.78" height="19.46" />
+                <rect x="202.4" y="270.34" width="18.78" height="19.46" />
+                <rect x="230.19" y="270.34" width="18.78" height="19.46" />
+                <polygon
+                  points="165.22 209.99 165.22 132.95 131.43 132.95 131.43 241.53 149.35 224.8 142.69 224.8 142.69 149.29 151.71 149.29 151.71 222.61 165.22 209.99"
+                />
+                <polygon
+                  points="93.49 375.84 93.45 375.88 26.53 306.52 34.5 298.27 98.12 364.21 137.89 364.21 143.66 349.43 104.3 349.43 104.12 349.62 41.53 284.74 .15 284.74 .16 309.05 79.23 391 127.43 391 133.33 375.88 93.49 375.88 93.49 375.84"
+                />
+                <path
+                  d="M105.08,334.09l.82-1.14V50.57l-64.59,46.88v175.62h5.26v.38l58.51,60.65ZM92.72,92.2v56.34l-10.66,6.41-.07-55.99,10.72-6.76ZM92.73,204.12l-10.66,5.45v-45.48l10.66-4.33v44.36ZM82.04,217.94l10.7-3.43v57.61l-10.75,2.44.05-56.61ZM64.69,110.93l9.06-5.08v50.48l-9.06,4.27v-49.67ZM63.86,172.62l9.91-4.07v42.39l-9.92,4.9v-43.22ZM63.86,225.66l10.71-4.37-.35,48.8-10.37,3.26v-47.69Z"
+                />
+                <polygon
+                  points="111.9 324.61 116.63 318.04 120.16 318.13 120.16 132.95 120.16 121.27 144.95 121.27 144.95 61.53 111.9 49.07 111.9 324.61"
+                />
+                <polygon
+                  points="30.04 126.79 .1 147.73 .15 273.07 30.04 273.07 30.04 126.79"
+                />
+                <polygon
+                  points="155.98 349.43 331.61 349.43 341.07 337.75 160.54 337.75 155.98 349.43"
+                />
+              </svg>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="form-group">
-            <label for="email">אימייל</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              oninput="validateContactMethod()"
-            />
-          </div>
+    <section class="notice">
+      <div class="wrap">
+        <h1>האתר בבנייה</h1>
+      </div>
+    </section>
 
-          <div class="form-group">
-            <label for="phone">טלפון נייד</label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              pattern="[0-9]{10}"
-              placeholder="0501234567"
-              oninput="validateContactMethod()"
-            />
-          </div>
+    <section class="contact">
+      <div class="wrap">
+        <div class="panel">
+          <div class="contact__grid">
+            <div>
+              <h2>יצירת קשר</h2>
+              <ul>
+                <li>
+                  <a class="tel" href="tel:+972559724483">055-972-4483</a>
+                </li>
+                <li>
+                  <a
+                    href="https://wa.me/972559724483?text=%D7%94%D7%99%D7%99%20%D7%99%D7%95%D7%A0%D7%AA%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8"
+                    rel="noopener"
+                    >וואטסאפ</a
+                  >
+                </li>
+                <li>
+                  <a href="mailto:jonatana@vaimos.net">jonatana@vaimos.net</a>
+                </li>
+              </ul>
+            </div>
 
-          <div class="form-group">
-            <label for="message">הודעה</label>
-            <textarea id="message" name="message" rows="4"></textarea>
-          </div>
-
-          <div
-            id="contactMethodError"
-            class="error-message"
-            style="display: none"
-          >
-            נא למלא לפחות אימייל או טלפון נייד
-          </div>
-
-          <button type="submit" class="cta-button">שלח הודעה</button>
-        </form>
-
-        <!-- Thank you message (hidden by default) -->
-        <div
-          id="thankYouMessage"
-          class="thank-you-message"
-          style="display: none"
-        >
-          <h3>תודה על פנייתך!</h3>
-          <p>קיבלנו את הודעתך ונחזור אליך בהקדם.</p>
-          <div class="checkmark-container">
-            <div class="checkmark">✓</div>
+            <p class="contact__area">
+              חיפה, הקריות, מפרץ חיפה, חוף הכרמל, זכרון יעקב ועמק יזרעאל.
+              פרויקטים בהיקף מתאים — בכל הארץ.
+            </p>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
 
-    <footer>
-      <p>&copy; 2025 VaiMOS Automation Services. כל הזכויות שמורות.</p>
-    </footer>
+    <p class="foot">
+      © <span id="y">2026</span> יונתן ארי — שירותי חשמל · VAIMOS · מ.ר.
+      <span>1032449</span> · מספר עוסק <span>323718346</span>
+    </p>
+
+    <script>
+      document.getElementById("y").textContent = new Date().getFullYear();
+    </script>
   </body>
-
-  <script>
-
-    function hideError(errorId) {
-      document.getElementById(errorId).style.display = "none";
-    }
-
-    function validateContactMethod() {
-      const email = document.getElementById("email").value;
-      const phone = document.getElementById("phone").value;
-      const errorDiv = document.getElementById("contactMethodError");
-
-      if (email || phone) {
-        errorDiv.style.display = "none";
-        return true;
-      }
-      return false;
-    }
-
-   function validateFormFields() {
-        let isValid = true;
-        // Validate full name
-        const fullName = document.getElementById('fullName').value;
-        if (!fullName.trim()) {
-            document.getElementById('fullNameError').style.display = 'block';
-            isValid = false;
-        }
-        // Validate contact method
-        if (!validateContactMethod()) {
-            document.getElementById('contactMethodError').style.display = 'block';
-            isValid = false;
-        }
-        return isValid;
-    }
-
-     document.addEventListener('DOMContentLoaded', function() {
-        const form = document.getElementById('contactForm');
-        form.addEventListener('submit', async function(event) {
-            event.preventDefault();
-            if (!validateFormFields()) return;
-
-            const formData = new FormData(form);
-            try {
-                const response = await fetch(form.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
-                if (response.ok) {
-                    form.style.display = 'none';
-                    document.getElementById('thankYouMessage').style.display = 'block';
-                } else {
-                    alert('אירעה שגיאה בשליחה. נסה שוב מאוחר יותר.');
-                }
-            } catch (error) {
-                alert('אירעה שגיאה בשליחה. נסה שוב מאוחר יותר.');
-            }
-        });
-    });
-  </script>
 </html>
